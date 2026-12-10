@@ -8,6 +8,7 @@ import {once} from "node:events";
 const require=createRequire(import.meta.url);
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE || "playwright-core");
 const file=new URL("./index.html",import.meta.url);
+const deployedUrl=process.env.PUBLIC_DEMO_URL;
 const browser=await chromium.launch({channel:process.env.CHROME_CHANNEL||"chrome",headless:true});
 let server;
 try{
@@ -15,13 +16,17 @@ try{
   const errors=[],external=[];
   page.on("pageerror",err=>errors.push(err.message));
   page.on("request",r=>{if(/^https?:/.test(r.url())&&!r.url().startsWith("http://127.0.0.1:"))external.push(r.url())});
-  await page.goto(file.href);
-  await page.getByText("Recorded model answer").waitFor();
+  await page.goto(deployedUrl || file.href);
+  if(deployedUrl) await page.getByText("Source found",{exact:true}).waitFor();
+  else await page.getByText("Recorded model answer").waitFor();
   assert.match(await page.locator("#out").innerText(),/45 minutes/);
   await page.getByRole("button",{name:"Outside handbook"}).click();
   assert.match(await page.locator("#out").innerText(),/Review needed/);
   await page.getByRole("link",{name:"Intent router"}).click();
   assert.match(await page.locator("#out").innerText(),/Route assigned[\s\S]*lost luggage/);
+  await page.getByLabel("Traveler message").fill("Can you book a hotel room for tomorrow?");
+  await page.getByRole("button",{name:"Route message"}).click();
+  assert.match(await page.locator("#out").innerText(),/Route assigned[\s\S]*book hotel/);
   await page.getByRole("button",{name:"Outside travel"}).click();
   assert.match(await page.locator("#out").innerText(),/Send to review/);
   await page.getByRole("link",{name:"Voice release checks"}).click();
@@ -45,8 +50,8 @@ try{
       assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),"Overflow at "+width+"px on "+target);
     }
   }
-  assert.deepEqual(external,[]);
-  console.log("Offline browser checks passed, including the export and mobile layouts.");
+  if (!deployedUrl) assert.deepEqual(external,[]);
+  console.log((deployedUrl?"Deployed":"Offline")+" browser checks passed, including the export and mobile layouts.");
   if(process.argv.includes("--live")){
     const args=[fileURLToPath(new URL("./neural_reader.py",import.meta.url)),"--port","0"];
     if(process.env.READER_CACHE)args.push("--cache",process.env.READER_CACHE);

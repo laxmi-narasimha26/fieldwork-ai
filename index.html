@@ -181,7 +181,7 @@ const shell=(title,sub,body,aside)=>{
   main.innerHTML='<section class="intro"><h1>'+esc(title)+'</h1><p>'+esc(sub)+'</p></section><div class="grid"><section class="bench">'+body+'</section><aside class="notes">'+aside+'</aside></div>';
 };
 const resultBox='<div id="out" class="out" aria-live="polite"></div>';
-let latest, rank, readerRunning=false, sequence=0;
+let latest, rank, readerRunning=false, sequence=0, leaveReader;
 function examples(samples,action){
   const box=el("examples");
   for(const [name,text] of samples){
@@ -201,36 +201,114 @@ function bindForm(action){
 }
 function showReader(){
   const report=DATA.report;
+  const hosted=location.protocol==="https:"||location.protocol==="http:";
   shell("Find the policy behind an answer.",
     "Search a versioned travel-desk handbook. Open the source, inspect the revision, and see which questions need a person.",
-    '<h2>Ask the operations desk</h2><form id="form"><label for="input">Policy question</label><textarea id="input" rows="2" maxlength="280">How long is an unattended pickup held?</textarea><div id="examples" class="examples"></div><div class="actions"><button>Find evidence</button>'+saveButton+'</div></form>'+resultBox,
+    '<h2>Ask the operations desk</h2><form id="form"><label for="input">Policy question</label><textarea id="input" rows="2" maxlength="280">How long is an unattended pickup held?</textarea><div id="examples" class="examples"></div><div class="actions"><button>Find evidence</button>'+saveButton+'</div></form>'+resultBox+'<div id="reader-controls"></div>',
     '<h2>Reader evaluation</h2>'+dl([["Active policies",DATA.docs.filter(d=>d.current).length],["Retrieval fixtures passing",report.retrieval.filter(r=>r.pass).length+" / "+report.retrieval.length],["Exact neural answers",report.reader.filter(r=>r.exact).length+" / "+report.reader.length]])+
-    '<p>The browser ranks current passages using weighted lexical overlap. The optional local DistilBERT service extracts an answer span. Example policies are fictional.</p>'+
+    '<p>The browser ranks current passages using weighted lexical overlap. DistilBERT can extract a phrase from the selected passage. Even an exact quotation can answer the wrong question. Example policies are fictional.</p>'+
     '<details><summary>Browse handbook revisions</summary>'+DATA.docs.map(d=>'<h3>'+esc(d.id+" · "+d.title)+'</h3><p>'+esc((d.current?"Current. ":"Archived. ")+d.text)+'</p>').join("")+'</details>'+
     '<details><summary>See neural test results</summary><p>Six fixed questions, each given its reference passage. Exact match ignores case. This test measures the reader separately from retrieval.</p>'+table(["Expected","Model span"],report.reader.map(r=>[r.expected,r.answer]))+'</details>');
+  let enabled=false, worker, pending, timer, localRequest;
+  const closeWorker=()=>{clearTimeout(timer);worker?.terminate();worker=null;enabled=false};
+  function invalidate(){
+    ++sequence;pending=null;clearTimeout(timer);worker?.postMessage({type:"clear"});
+    localRequest?.abort();localRequest=null;
+  }
+  leaveReader=()=>{invalidate();closeWorker()};
+  function controls(){
+    const box=el("reader-controls");
+    if(!hosted||readerRunning){box.replaceChildren();return}
+    box.innerHTML='<p class="source">'+(enabled?'On-device answers are enabled for this visit to the reader.':'Optional on-device answers use an initial download of about 83 MB. Your question stays in this browser.')+'</p><button type="button" class="secondary" id="toggle-reader">'+(enabled?'Use evidence only':'Enable on-device answers')+'</button>';
+    el("toggle-reader").disabled=!enabled&&!latest?.evidence;
+    el("toggle-reader").onclick=()=>{
+      if(enabled){closeWorker()}else{enabled=true}
+      if(latest){ask()}else{controls()}
+    };
+  }
+  function failed(message){
+    const job=pending;
+    closeWorker();pending=null;controls();
+    if(job?.ticket===sequence)job.fallback(message);
+  }
+  function heartbeat(){
+    clearTimeout(timer);
+    timer=setTimeout(()=>failed("The on-device reader stopped responding. You can retry."),120000);
+  }
+  function startJob(job){
+    try{
+      if(!window.isSecureContext||!window.Worker||!window.WebAssembly||!window.crypto?.subtle)
+        throw Error("This browser needs HTTPS or localhost and WebAssembly to run the model.");
+      if(!worker){
+        const w=new Worker(new URL("./browser-reader/worker.mjs",document.baseURI),{type:"module",name:"Evidence reader"});
+        worker=w;
+        w.onerror=()=>{if(worker===w)failed("The on-device reader could not load. You can retry.")};
+        w.onmessageerror=()=>{if(worker===w)failed("The browser could not read the model result.")};
+        w.onmessage=({data})=>{
+          if(worker!==w)return;
+          if(data.type==="error"){failed(data.message);return}
+          if(!pending||pending.ticket!==sequence)return;
+          if(data.type==="progress"){heartbeat();pending.progress(data);return}
+          if(data.ticket!==pending.ticket)return;
+          if(data.type==="questionError"){failed(data.message);return}
+          if(data.type==="answer"){
+            try{pending.success(data.result,true);clearTimeout(timer);pending=null}
+            catch{failed("The model returned an invalid source span.")}
+          }
+        };
+      }
+      heartbeat();
+      worker.postMessage({type:"ask",ticket:job.ticket,question:job.question,source:job.hit.id,text:job.hit.text});
+    }catch(err){failed(err.message)}
+  }
   async function ask(){
-    const ticket=++sequence;const question=el("input").value.trim();
+    invalidate();
+    const ticket=sequence,question=el("input").value.trim();
     const match=retrieve(question,DATA.docs); latest={question,...match};
-    const box=el("out");
-    if(!match.evidence){box.innerHTML=badge("Review needed",false)+'<h3>'+esc(match.reason)+'</h3><p>Try a specific policy topic or ask the desk for a decision.</p>';return}
-    const hit=match.evidence;
+    el("export").disabled=false;controls();
+    const box=el("out"),hit=match.evidence;
+    if(!hit){box.innerHTML=badge("Review needed",false)+'<h3>'+esc(match.reason)+'</h3><p>Try a specific policy topic or ask the desk for a decision.</p>';return}
     box.innerHTML=badge("Source found",true)+'<h3>'+esc(hit.title)+'</h3><blockquote>'+esc(hit.text)+'</blockquote><div class="source">'+esc(hit.id+' · Revision '+hit.revision)+'</div><div id="neural" class="help"></div>';
     const note=el("neural");
-    function offline(){
+    function fallback(message){
       const saved=report.reader.find(r=>r.question.toLowerCase()===question.toLowerCase() && r.source===hit.id);
-      note.innerHTML=saved?'<h3>Recorded model answer</h3><p>'+esc(saved.answer)+'</p><p class="source">Verified local ONNX run · characters '+saved.start+'–'+saved.end+' in this passage.</p>':'<p class="subtle">Run the included Python reader to extract a neural answer for new questions. Source retrieval works offline here.</p>';
+      note.innerHTML=(message?'<p class="error">'+esc(message)+' The passage remains available.</p>':'')+
+        (saved?'<h3>Recorded model answer</h3><p>'+esc(saved.answer)+'</p><p class="source">Saved local ONNX run · characters '+saved.start+'–'+saved.end+' in this passage.</p>':
+        '<p class="subtle">'+(hosted?'Showing source evidence only.':'Run the included Python reader to extract a neural answer for a new question. Source retrieval works offline here.')+'</p>');
       if(saved)latest.recordedAnswer=saved;
     }
-    if(!readerRunning){offline();return}
-    note.textContent="Reading the selected passage…";
-    try{
-      const response=await fetch("/api/reader",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({question,source:hit.id})});
-      if(!response.ok)throw Error("Reader unavailable");const answer=await response.json();
-      if(ticket!==sequence)return;
-      if(hit.text.slice(answer.start,answer.end)!==answer.answer)throw Error("Evidence offsets do not match");
-      latest.modelAnswer=answer;note.innerHTML='<h3>Live model answer</h3><p>'+esc(answer.answer)+'</p><p class="source">Local DistilBERT · characters '+answer.start+'–'+answer.end+'</p>';
-    }catch{if(ticket===sequence){offline();note.insertAdjacentHTML("beforeend",'<p class="error">Live reader unavailable. The source passage is still accessible.</p>')}}
+    function success(answer,onDevice){
+      if(answer.source!==hit.id||!Number.isInteger(answer.start)||!Number.isInteger(answer.end)||
+         answer.start<0||answer.end<=answer.start||answer.end>hit.text.length||hit.text.slice(answer.start,answer.end)!==answer.answer)throw Error("Invalid span");
+      latest.modelAnswer=answer;
+      note.innerHTML='<h3>'+(onDevice?'On-device model answer':'Live model answer')+'</h3><p>'+esc(answer.answer)+'</p><p class="source">'+
+        (onDevice?'DistilBERT in this browser':'Local DistilBERT')+' · characters '+answer.start+'–'+answer.end+' in this passage.</p>';
+    }
+    if(readerRunning){
+      closeWorker();note.textContent="Reading the selected passage…";
+      localRequest=new AbortController();
+      try{
+        const response=await fetch("/api/reader",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({question,source:hit.id}),signal:localRequest.signal});
+        if(!response.ok)throw Error("Reader unavailable");
+        const answer=await response.json();
+        if(sequence===ticket)success(answer,false);
+      }catch{if(sequence===ticket)fallback("The local reader is unavailable.")}
+      return;
+    }
+    if(!enabled){fallback();return}
+    note.innerHTML='<p id="reader-status">Preparing the on-device reader…</p><progress id="reader-progress" aria-label="Reader startup"></progress>';
+    function progress({message,received,total}){
+      const bar=el("reader-progress"),loading=received<total;
+      if(loading){bar.max=total;bar.value=received}else{bar.removeAttribute("value")}
+      el("reader-status").textContent=message+(loading?' · '+(received/1e6).toFixed(1)+' of '+(total/1e6).toFixed(1)+' MB':'…');
+    }
+    pending={ticket,question,hit,progress,success,fallback};
+    startJob(pending);
   }
+  el("input").oninput=()=>{
+    invalidate();latest=null;el("export").disabled=true;
+    el("out").textContent="Question changed. Select Find evidence to update the result.";controls();
+  };
   examples([["Late pickup","How long is an unattended pickup held?"],["Lost baggage","Where should lost baggage be reported?"],["Outside handbook","Can I insure a rental scooter?"]],ask);
   bindForm(ask);ask();
 }
@@ -278,12 +356,12 @@ function showVoice(){
 const pages={reader:showReader,router:showRouter,voice:showVoice};
 function currentPage(){const k=location.hash.slice(1);return Object.hasOwn(pages,k)?k:"reader"}
 function render(){
-  sequence++;latest=null;const page=currentPage();pages[page]();
+  leaveReader?.();leaveReader=null;sequence++;latest=null;const page=currentPage();pages[page]();
   document.querySelectorAll("nav a").forEach(a=>{if(a.dataset.page===page)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
 }
 window.addEventListener("hashchange",render);render();
-if(location.protocol==="http:" && ["127.0.0.1","localhost"].includes(location.hostname)){
-  fetch("/api/reader").then(r=>r.ok?r.json():null).then(data=>{if(data?.ready){readerRunning=true;if(currentPage()==="reader")el("form").requestSubmit()}}).catch(()=>{});
+if(location.protocol==="http:" && ["127.0.0.1","localhost"].includes(location.hostname) && ["/","/index.html"].includes(location.pathname)){
+  fetch("/api/reader").then(r=>r.ok?r.json():null).then(data=>{if(data?.ready){readerRunning=true;if(currentPage()==="reader" && latest?.question===el("input").value.trim())el("form").requestSubmit()}}).catch(()=>{});
 }
 
 </script></body></html>

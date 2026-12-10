@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Run three applied AI engineering demos and inspect the source, measured results and failure cases.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Fieldwork | Applied AI engineering portfolio">
+  <meta property="og:description" content="Try a policy reader, a support intent classifier and a voice-agent test suite. Each sample includes working code and an evaluation.">
+  <meta property="og:url" content="https://laxmi-narasimha26.github.io/fieldwork-ai/showcase/">
+  <meta property="og:image" content="https://laxmi-narasimha26.github.io/fieldwork-ai/preview.png">
+  <title>Fieldwork | Engineering portfolio</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    .work-list{border-block-start:1px solid var(--line);margin-block:30px}
+    .sample{display:grid;grid-template-columns:1fr 1.35fr auto;gap:24px;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--line)}
+    .sample h2,.sample p{margin:0}.sample .links{display:flex;gap:16px;align-items:center;white-space:nowrap}
+    .watch{max-width:820px;margin-block:36px}.watch video{width:100%;height:auto;border-radius:10px;display:block;background:#122e43}.watch p{max-width:68ch}
+    @media(max-width:760px){.sample{grid-template-columns:1fr;gap:6px}.sample .links{margin-top:5px}}
+  </style>
+</head>
+<body>
+  <header><div class="bar"><div class="brand"><span class="symbol" aria-hidden="true"><i></i><i></i><i></i></span>Fieldwork</div><span class="edition">Engineering portfolio</span></div></header>
+  <main>
+    <section class="intro">
+      <h1>Applied AI in action.</h1>
+      <p>Ask a policy question, route a support request, or trace a failed booking. Each example runs without signing in and includes its source code and evaluation results.</p>
+    </section>
+    <div class="work-list">
+      <article class="sample"><h2>Evidence reader</h2><p>Find the current policy and inspect the exact text behind an answer.</p><div class="links"><a href="../#reader">Run demo</a><a href="https://github.com/laxmi-narasimha26/fieldwork-ai/tree/main/projects/evidence-reader">Source</a></div></article>
+      <article class="sample"><h2>Intent router</h2><p>Assign a travel request to a support queue and examine what sends an uncertain case to review.</p><div class="links"><a href="../#router">Run demo</a><a href="https://github.com/laxmi-narasimha26/fieldwork-ai/tree/main/projects/intent-router">Source</a></div></article>
+      <article class="sample"><h2>Voice release checks</h2><p>Find duplicate bookings, incorrect appointment times and slow replies in a batch of agent calls.</p><div class="links"><a href="../#voice">Run demo</a><a href="https://github.com/laxmi-narasimha26/fieldwork-ai/tree/main/projects/voice-release-checks">Source</a></div></article>
+    </div>
+    <section class="watch">
+      <h2>Watch the three demos</h2>
+      <p>In 31 seconds, follow a question to its source, see an uncertain request go to review, and catch a booking error before an agent goes live.</p>
+      <video controls playsinline preload="metadata" aria-label="31-second captioned walkthrough of the three engineering demos"><source src="../walkthrough.mp4" type="video/mp4"><a href="../walkthrough.mp4">Open the walkthrough</a></video>
+    </section>
+  </main>
+  <footer><div>Independent engineering samples</div><a href="https://github.com/laxmi-narasimha26/fieldwork-ai">GitHub repository</a></footer>
+</body>
+</html>
