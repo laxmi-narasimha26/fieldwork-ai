@@ -48,7 +48,7 @@ function showReader(){
   function controls(){
     const box=el("reader-controls");
     if(!hosted||readerRunning){box.replaceChildren();return}
-    box.innerHTML='<p class="source">'+(enabled?'On-device answers are enabled for this visit to the reader.':'Optional on-device answers use an initial download of about 83 MB. Your question stays in this browser.')+'</p><button type="button" class="secondary" id="toggle-reader">'+(enabled?'Use evidence only':'Enable on-device answers')+'</button>';
+    box.innerHTML='<p class="source">'+(enabled?'On-device answers are enabled for this visit to the reader.':'Optional on-device answers use an initial download of about 83 MB. Your question stays in this browser.')+' <a href="./browser-reader/NOTICE.txt">Model credits and licenses</a></p><button type="button" class="secondary" id="toggle-reader">'+(enabled?'Use evidence only':'Enable on-device answers')+'</button>';
     el("toggle-reader").disabled=!enabled&&!latest?.evidence;
     el("toggle-reader").onclick=()=>{
       if(enabled){closeWorker()}else{enabled=true}
@@ -184,11 +184,20 @@ function showVoice(){
 }
 const pages={reader:showReader,router:showRouter,voice:showVoice};
 function currentPage(){const k=location.hash.slice(1);return Object.hasOwn(pages,k)?k:"reader"}
+let displayedPage;
 function render(){
   leaveReader?.();leaveReader=null;sequence++;latest=null;const page=currentPage();pages[page]();
+  displayedPage=page;
   document.querySelectorAll("nav a").forEach(a=>{if(a.dataset.page===page)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
 }
-window.addEventListener("hashchange",render);render();
+// Invalidate the old reader immediately when following a demo tab. Browser
+// back/forward and edits to the address bar still use native hash navigation.
+document.querySelector("nav").addEventListener("click",e=>{
+  const a=e.target.closest("a[data-page]");
+  if(!a||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||a.hash===location.hash)return;
+  e.preventDefault();location.hash=a.hash;render();
+});
+window.addEventListener("hashchange",()=>{if(currentPage()!==displayedPage)render()});render();
 if(location.protocol==="http:" && ["127.0.0.1","localhost"].includes(location.hostname) && ["/","/index.html"].includes(location.pathname)){
   fetch("/api/reader").then(r=>r.ok?r.json():null).then(data=>{if(data?.ready){readerRunning=true;if(currentPage()==="reader" && latest?.question===el("input").value.trim())el("form").requestSubmit()}}).catch(()=>{});
 }

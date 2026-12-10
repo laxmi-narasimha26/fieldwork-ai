@@ -1,6 +1,6 @@
 # Fieldwork
 
-Three independent applied-AI engineering samples. Each demo accepts new input. A [31-second walkthrough](https://laxmi-narasimha26.github.io/fieldwork-ai/walkthrough.mp4) shows the tools on the included examples.
+[Open the public portfolio](https://laxmi-narasimha26.github.io/fieldwork-ai/showcase/) to try three independent applied-AI engineering samples. Each demo accepts new input. A [31-second walkthrough](https://laxmi-narasimha26.github.io/fieldwork-ai/walkthrough.mp4) shows the tools on the included examples.
 
 | Try the demo | What to inspect | Project source |
 | --- | --- | --- |
@@ -12,11 +12,11 @@ Three independent applied-AI engineering samples. Each demo accepts new input. A
 
 **Problem.** A service desk has both current and retired policies. A plausible answer from an old document can cause a booking error. The reader searches current revisions, shows the selected passage and flags weak or ambiguous matches. The optional neural reader runs a quantized DistilBERT extractive QA model on CPU and returns a span with exact character offsets.
 
-**Try it.** Ask how long an unattended pickup is held. Revision 2 says **45 minutes**. The 20-minute revision is archived. Try asking for the late-pickup fee, then inspect the policy revisions. The browser gives a passage immediately. Offline, it labels saved model runs as recorded. Start the local service below for live model answers to new questions.
+**Try it.** Ask how long an unattended pickup is held. Revision 2 says **45 minutes**. The 20-minute revision is archived. Try asking for the late-pickup fee, then inspect the policy revisions. The browser gives a passage immediately. Select **Enable on-device answers** to run DistilBERT on a new question in your own browser. The first download is about 83 MB from this site. Your question and the selected passage stay on your device. The default view labels saved model answers as recorded. You can also use the local Python service below.
 
 **Evidence and limits.** All 12 synthetic retrieval fixtures passed. In an independent reader check supplied with the correct passage, 4 of 6 predicted spans matched the reference string exactly. The two differences were “the arrivals desk” versus “at the arrivals desk” and “24” versus “24 hours.” Every returned span matched its source offsets. These small, purpose-written fixtures demonstrate the mechanics. The search is lexical and the reader can select an incorrect phrase, particularly for questions without a supported answer. Review a sample of real buyer queries before relying on the system for a new corpus.
 
-**Run live inference.** Use a fresh Python environment. The following commands are for PowerShell after extracting the ZIP and opening its directory.
+**Optional local Python service.** Use a fresh Python environment. The following commands are for PowerShell in a local copy of this repository.
 
 ~~~powershell
 python -m venv .venv
@@ -77,5 +77,5 @@ To retrain, install `requirements-training.txt` in a fresh environment, then run
 ## Data and model credits
 
 - Training and evaluation data come from **Larson et al. (2019), An Evaluation Dataset for Intent Classification and Out-of-Scope Prediction**. The English subset, negative-class sampling and feature transformations are changes made for this project. Retain attribution when sharing the data, model or browser build. [Pinned dataset](https://github.com/clinc/oos-eval/tree/828f8093932c8fe6ca7936c3d2e52903b1c523de) · [Dataset license, CC BY 3.0](data/CLINC-LICENSE.txt)
-- The optional reader uses the **DistilBERT cased SQuAD checkpoint**, quantized for ONNX by Xenova. The distribution downloads the model separately. [Original checkpoint](https://huggingface.co/distilbert/distilbert-base-cased-distilled-squad) · [Pinned ONNX assets](https://huggingface.co/Xenova/distilbert-base-cased-distilled-squad/tree/bdbb0a5e9c617c3c7ea9f3cbaf2be3ad871bcd7d)
+- The optional reader uses the **DistilBERT cased SQuAD checkpoint**, quantized for ONNX by Xenova. The public web demo serves its own copy of the model and runtime. The Python service fetches its reference checkpoint separately. [Original checkpoint](https://huggingface.co/distilbert/distilbert-base-cased-distilled-squad) · [Pinned ONNX assets](https://huggingface.co/Xenova/distilbert-base-cased-distilled-squad/tree/bdbb0a5e9c617c3c7ea9f3cbaf2be3ad871bcd7d)
 - The handbook and call fixtures were authored for this demonstration. All measurements in the walkthrough came from these samples or the named public benchmark.

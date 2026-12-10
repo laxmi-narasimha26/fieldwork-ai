@@ -7,3 +7,7 @@
 *.wasm binary
 *.gz binary
 *.zip binary
+# Preserve pinned upstream bytes used by the integrity checks.
+browser-reader/vendor/** -text
+browser-reader/licenses/** -text
+browser-reader/tokenizer.json -text

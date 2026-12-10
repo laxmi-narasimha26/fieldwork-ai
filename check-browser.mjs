@@ -20,6 +20,22 @@ try{
   if(deployedUrl) await page.getByText("Source found",{exact:true}).waitFor();
   else await page.getByText("Recorded model answer").waitFor();
   assert.match(await page.locator("#out").innerText(),/45 minutes/);
+  if(deployedUrl && process.argv.includes("--on-device")){
+    await page.locator("#input").fill("Who must approve reservation date changes requested within 12 hours of departure?");
+    await page.getByRole("button",{name:"Find evidence"}).click();
+    await page.getByRole("button",{name:"Enable on-device answers"}).click();
+    await page.getByRole("heading",{name:"On-device model answer"}).waitFor({timeout:180000});
+    const event=page.waitForEvent("download");
+    await page.getByRole("button",{name:"Export result"}).click();
+    const result=JSON.parse(readFileSync(await (await event).path(),"utf8"));
+    const {source,answer,start,end,backend}=result.modelAnswer;
+    assert.equal(source,"CHANGE-1");
+    assert.match(answer,/desk supervisor/i);
+    assert.equal(result.evidence.text.slice(start,end),answer);
+    assert.equal(backend,"onnxruntime-web/wasm");
+    assert(external.every(url=>new URL(url).origin===new URL(deployedUrl).origin));
+    console.log("New on-device answer passed on the public deployment:",answer);
+  }
   await page.getByRole("button",{name:"Outside handbook"}).click();
   assert.match(await page.locator("#out").innerText(),/Review needed/);
   await page.getByRole("link",{name:"Intent router"}).click();

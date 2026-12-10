@@ -1,0 +1,35 @@
+Fieldwork Evidence reader
+
+The optional browser reader uses the following unchanged third-party assets.
+
+DistilBERT base cased, distilled and fine-tuned on English SQuAD v1.1
+Model author: Hugging Face. ONNX conversion and quantization: Xenova.
+The base checkpoint's model card identifies the license as Apache 2.0.
+The conversion card identifies that same base model and gives no separate
+license. The model and tokenizer are distributed here byte-for-byte from
+revision bdbb0a5e9c617c3c7ea9f3cbaf2be3ad871bcd7d. The conversion's
+onnx/model_quantized.onnx is named model.onnx in this directory.
+
+https://huggingface.co/distilbert/distilbert-base-cased-distilled-squad
+https://huggingface.co/Xenova/distilbert-base-cased-distilled-squad/blob/bdbb0a5e9c617c3c7ea9f3cbaf2be3ad871bcd7d/README.md
+https://huggingface.co/Xenova/distilbert-base-cased-distilled-squad/tree/bdbb0a5e9c617c3c7ea9f3cbaf2be3ad871bcd7d
+License text: licenses/Apache-2.0.txt
+
+ONNX Runtime Web 1.31.1
+Copyright (c) Microsoft Corporation. MIT license.
+Distributed files from the npm package onnxruntime-web:
+  dist/ort.wasm.bundle.min.mjs
+  dist/ort-wasm-simd-threaded.wasm
+https://www.npmjs.com/package/onnxruntime-web/v/1.31.1
+https://github.com/microsoft/onnxruntime/tree/6af1a932e2286d5c58166085d24c68783033edee
+License text: licenses/ONNX-Runtime-MIT.txt
+Upstream notices: licenses/ONNX-Runtime-ThirdPartyNotices.txt
+
+Hugging Face Tokenizers for WebAssembly, version 1.0.0-rc.5
+Apache 2.0 license. Distributed files from the npm package tokenizers-wasm:
+  tokenizers_wasm.js
+  tokenizers_wasm_bg.wasm
+https://www.npmjs.com/package/tokenizers-wasm/v/1.0.0-rc.5
+https://github.com/huggingface/tokenizers/tree/1915b16c31697df364a757bfddb6841012e8f4eb
+License text: licenses/Apache-2.0.txt
+Dependency notices: licenses/Tokenizer-dependency-notices.txt
