@@ -35,12 +35,12 @@
     <section class="watch">
       <h2>Watch the three demos</h2>
       <p>In 31 seconds, follow a question to its source, see an uncertain request go to review, and catch a booking error before an agent goes live.</p>
-      <video controls playsinline preload="metadata" aria-label="31-second captioned walkthrough of the three engineering demos"><source src="../walkthrough.mp4" type="video/mp4"><a href="../walkthrough.mp4">Open the walkthrough</a></video>
+      <video controls playsinline preload="metadata" poster="portfolio-poster.jpg" aria-label="31-second captioned walkthrough of the three engineering demos"><source src="../walkthrough.mp4" type="video/mp4"><a href="../walkthrough.mp4">Open the walkthrough</a></video>
     </section>
     <section class="watch" id="odoo">
       <h2>Odoo project automation</h2>
       <p>A project manager moves a handoff to Review. Follow the stage reminder rule through a scheduled run, then see what happens to the paused task and to an immediate second run.</p>
-      <video controls playsinline preload="metadata" aria-label="Odoo task stage reminders demonstrated with synthetic records"><source src="odoo-automation.mp4" type="video/mp4"><a href="odoo-automation.mp4">Open the Odoo video</a></video>
+      <video controls playsinline preload="metadata" poster="odoo-poster.jpg" aria-label="Odoo task stage reminders demonstrated with synthetic records"><source src="odoo-automation.mp4" type="video/mp4"><a href="odoo-automation.mp4">Open the Odoo video</a></video>
       <details><summary>Read the workflow</summary><p>The Review stage carries a 24-hour reminder rule. Moving the pilot handoff into Review applies that frequency. Running the reminder job advances the eligible task’s last-reminder time. The paused handoff keeps its old timestamp. Running the job again immediately leaves both timestamps unchanged.</p><p>Captured in an isolated Odoo installation with synthetic tasks. The timestamp records an attempted reminder. The local mail sink rejected delivery, so no email was sent to a customer.</p></details>
     </section>
   </main>
