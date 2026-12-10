@@ -1,0 +1,166 @@
+{
+  "approved": [
+    {
+      "id": "C-101",
+      "turns": [
+        {
+          "reference": "Please book Tuesday at four",
+          "heard": "Please book Tuesday at four",
+          "endMs": 2200,
+          "replyMs": 2820
+        },
+        {
+          "reference": "Actually make it Wednesday at four",
+          "heard": "Actually make it Wednesday at four",
+          "endMs": 5280,
+          "replyMs": 5930
+        }
+      ],
+      "writes": [
+        {
+          "key": "C101-book",
+          "slot": "Wed 16:00"
+        }
+      ],
+      "expected": [
+        {
+          "key": "C101-book",
+          "slot": "Wed 16:00"
+        }
+      ]
+    },
+    {
+      "id": "C-102",
+      "turns": [
+        {
+          "reference": "Please repeat my booking reference",
+          "heard": "Please repeat my booking reference",
+          "endMs": 1660,
+          "replyMs": 2460
+        }
+      ],
+      "writes": [],
+      "expected": []
+    },
+    {
+      "id": "C-103",
+      "turns": [
+        {
+          "reference": "Friday morning at ten works for me",
+          "heard": "Friday morning at ten works for me",
+          "endMs": 1980,
+          "replyMs": 2870
+        }
+      ],
+      "writes": [
+        {
+          "key": "C103-book",
+          "slot": "Fri 10:00"
+        }
+      ],
+      "expected": [
+        {
+          "key": "C103-book",
+          "slot": "Fri 10:00"
+        }
+      ]
+    },
+    {
+      "id": "C-104",
+      "turns": [
+        {
+          "reference": "Can I speak to the service desk instead",
+          "heard": "Can I speak with the service desk instead",
+          "endMs": 2940,
+          "replyMs": 3640
+        }
+      ],
+      "writes": [],
+      "expected": []
+    }
+  ],
+  "candidate": [
+    {
+      "id": "C-101",
+      "turns": [
+        {
+          "reference": "Please book Tuesday at four",
+          "heard": "Please book Tuesday at four",
+          "endMs": 2200,
+          "replyMs": 2820
+        },
+        {
+          "reference": "Actually make it Wednesday at four",
+          "heard": "Actually make it Tuesday at four",
+          "endMs": 5280,
+          "replyMs": 6910
+        }
+      ],
+      "writes": [
+        {
+          "key": "C101-book",
+          "slot": "Tue 16:00"
+        }
+      ],
+      "expected": [
+        {
+          "key": "C101-book",
+          "slot": "Wed 16:00"
+        }
+      ]
+    },
+    {
+      "id": "C-102",
+      "turns": [
+        {
+          "reference": "Please repeat my booking reference",
+          "heard": "Please repeat my booking reference",
+          "endMs": 1660,
+          "replyMs": 2460
+        }
+      ],
+      "writes": [],
+      "expected": []
+    },
+    {
+      "id": "C-103",
+      "turns": [
+        {
+          "reference": "Friday morning at ten works for me",
+          "heard": "Friday morning at ten works for me",
+          "endMs": 1980,
+          "replyMs": 2870
+        }
+      ],
+      "writes": [
+        {
+          "key": "C103-book",
+          "slot": "Fri 10:00"
+        },
+        {
+          "key": "C103-book",
+          "slot": "Fri 10:00"
+        }
+      ],
+      "expected": [
+        {
+          "key": "C103-book",
+          "slot": "Fri 10:00"
+        }
+      ]
+    },
+    {
+      "id": "C-104",
+      "turns": [
+        {
+          "reference": "Can I speak to the service desk instead",
+          "heard": "Can I speak with the service desk instead",
+          "endMs": 2940,
+          "replyMs": 3640
+        }
+      ],
+      "writes": [],
+      "expected": []
+    }
+  ]
+}

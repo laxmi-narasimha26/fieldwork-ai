@@ -1,0 +1,296 @@
+[
+  {
+    "text": "is traveling to france safe",
+    "scores": {
+      "book_flight": 0.0045369,
+      "book_hotel": 0.0038306,
+      "car_rental": 0.0031965,
+      "carry_on": 0.0029835,
+      "flight_status": 0.0040539,
+      "international_visa": 0.0058408,
+      "lost_luggage": 0.003247,
+      "oos": 0.0250712,
+      "travel_alert": 0.9472395
+    }
+  },
+  {
+    "text": "does greece currently have any travel alerts in place",
+    "scores": {
+      "book_flight": 0.0006386,
+      "book_hotel": 0.0102671,
+      "car_rental": 0.0032674,
+      "carry_on": 0.0014766,
+      "flight_status": 0.0012841,
+      "international_visa": 0.0029881,
+      "lost_luggage": 0.0013814,
+      "oos": 0.0090347,
+      "travel_alert": 0.969662
+    }
+  },
+  {
+    "text": "will flight dl123 be on time",
+    "scores": {
+      "book_flight": 0.0020012,
+      "book_hotel": 0.0001883,
+      "car_rental": 0.0002579,
+      "carry_on": 0.0007589,
+      "flight_status": 0.9947653,
+      "international_visa": 0.0001714,
+      "lost_luggage": 0.0005666,
+      "oos": 0.0008383,
+      "travel_alert": 0.0004521
+    }
+  },
+  {
+    "text": "when is my flight boarding",
+    "scores": {
+      "book_flight": 0.0005732,
+      "book_hotel": 0.0001075,
+      "car_rental": 9.15e-05,
+      "carry_on": 0.0002472,
+      "flight_status": 0.9973149,
+      "international_visa": 9.4e-05,
+      "lost_luggage": 0.0005209,
+      "oos": 0.000831,
+      "travel_alert": 0.0002198
+    }
+  },
+  {
+    "text": "i think my luggage is missing",
+    "scores": {
+      "book_flight": 0.000161,
+      "book_hotel": 0.0003628,
+      "car_rental": 0.0004089,
+      "carry_on": 0.0003469,
+      "flight_status": 0.0007375,
+      "international_visa": 0.0002998,
+      "lost_luggage": 0.9932202,
+      "oos": 0.0038213,
+      "travel_alert": 0.0006416
+    }
+  },
+  {
+    "text": "whats the policy for delta for carry ons",
+    "scores": {
+      "book_flight": 0.0010372,
+      "book_hotel": 0.0008169,
+      "car_rental": 0.0009288,
+      "carry_on": 0.9901554,
+      "flight_status": 0.0021309,
+      "international_visa": 0.0003782,
+      "lost_luggage": 0.0006303,
+      "oos": 0.0025573,
+      "travel_alert": 0.001365
+    }
+  },
+  {
+    "text": "can you give me the carry-on rules for american airlines",
+    "scores": {
+      "book_flight": 0.001359,
+      "book_hotel": 0.001117,
+      "car_rental": 0.0015247,
+      "carry_on": 0.9799843,
+      "flight_status": 0.0009208,
+      "international_visa": 0.0003914,
+      "lost_luggage": 0.0022633,
+      "oos": 0.0111117,
+      "travel_alert": 0.0013277
+    }
+  },
+  {
+    "text": "find hotels in baltimore that have positive reviews",
+    "scores": {
+      "book_flight": 0.0031503,
+      "book_hotel": 0.9243541,
+      "car_rental": 0.0082307,
+      "carry_on": 0.0029694,
+      "flight_status": 0.0032553,
+      "international_visa": 0.0025998,
+      "lost_luggage": 0.0067103,
+      "oos": 0.0402507,
+      "travel_alert": 0.0084795
+    }
+  },
+  {
+    "text": "if i travel there, do i need a visa",
+    "scores": {
+      "book_flight": 0.0001663,
+      "book_hotel": 0.0004539,
+      "car_rental": 0.0007985,
+      "carry_on": 0.000258,
+      "flight_status": 0.0001092,
+      "international_visa": 0.9918452,
+      "lost_luggage": 0.0006583,
+      "oos": 0.0007807,
+      "travel_alert": 0.00493
+    }
+  },
+  {
+    "text": "am i going to need a visa for traveling to canada",
+    "scores": {
+      "book_flight": 0.0036498,
+      "book_hotel": 0.0020577,
+      "car_rental": 0.0024063,
+      "carry_on": 0.001892,
+      "flight_status": 0.0006808,
+      "international_visa": 0.973257,
+      "lost_luggage": 0.0008227,
+      "oos": 0.0037911,
+      "travel_alert": 0.0114426
+    }
+  },
+  {
+    "text": "find me a flight from philly to atl for june 5th to 8th",
+    "scores": {
+      "book_flight": 0.9659669,
+      "book_hotel": 0.017799,
+      "car_rental": 0.0040947,
+      "carry_on": 0.0014137,
+      "flight_status": 0.0054316,
+      "international_visa": 0.0013953,
+      "lost_luggage": 0.0015088,
+      "oos": 0.0010489,
+      "travel_alert": 0.0013413
+    }
+  },
+  {
+    "text": "can you get me a car rental for march 1st to 3rd in seattle, and i'd like a sedan if possible",
+    "scores": {
+      "book_flight": 0.0013753,
+      "book_hotel": 0.0053562,
+      "car_rental": 0.989123,
+      "carry_on": 0.0003817,
+      "flight_status": 0.0002217,
+      "international_visa": 0.0004772,
+      "lost_luggage": 0.0005701,
+      "oos": 0.0020368,
+      "travel_alert": 0.000458
+    }
+  },
+  {
+    "text": "do you have a car rental in new york from june 6th to june 9th",
+    "scores": {
+      "book_flight": 0.0184487,
+      "book_hotel": 0.0643081,
+      "car_rental": 0.8801978,
+      "carry_on": 0.0026056,
+      "flight_status": 0.0017681,
+      "international_visa": 0.003803,
+      "lost_luggage": 0.005164,
+      "oos": 0.0201985,
+      "travel_alert": 0.0035064
+    }
+  },
+  {
+    "text": "what were the top stories this week",
+    "scores": {
+      "book_flight": 0.005055,
+      "book_hotel": 0.0103167,
+      "car_rental": 0.0077327,
+      "carry_on": 0.005835,
+      "flight_status": 0.0147566,
+      "international_visa": 0.0042278,
+      "lost_luggage": 0.0075376,
+      "oos": 0.935106,
+      "travel_alert": 0.0094325
+    }
+  },
+  {
+    "text": "am kind of busy now",
+    "scores": {
+      "book_flight": 0.0110362,
+      "book_hotel": 0.01132,
+      "car_rental": 0.0111008,
+      "carry_on": 0.0099833,
+      "flight_status": 0.0104904,
+      "international_visa": 0.0072076,
+      "lost_luggage": 0.0165976,
+      "oos": 0.9068285,
+      "travel_alert": 0.0154355
+    }
+  },
+  {
+    "text": "are bad habits closely related with addictions",
+    "scores": {
+      "book_flight": 0.0223501,
+      "book_hotel": 0.0330478,
+      "car_rental": 0.0249837,
+      "carry_on": 0.0885682,
+      "flight_status": 0.01372,
+      "international_visa": 0.012325,
+      "lost_luggage": 0.0193075,
+      "oos": 0.7439496,
+      "travel_alert": 0.041748
+    }
+  },
+  {
+    "text": "is the brexit finalized yet",
+    "scores": {
+      "book_flight": 0.0048932,
+      "book_hotel": 0.018533,
+      "car_rental": 0.0077816,
+      "carry_on": 0.0072487,
+      "flight_status": 0.038226,
+      "international_visa": 0.0055635,
+      "lost_luggage": 0.0126289,
+      "oos": 0.8838952,
+      "travel_alert": 0.0212298
+    }
+  },
+  {
+    "text": "what's the average gpa to get into yale",
+    "scores": {
+      "book_flight": 0.0224305,
+      "book_hotel": 0.0181975,
+      "car_rental": 0.0144416,
+      "carry_on": 0.0096273,
+      "flight_status": 0.0296197,
+      "international_visa": 0.0213575,
+      "lost_luggage": 0.0177803,
+      "oos": 0.8499271,
+      "travel_alert": 0.0166184
+    }
+  },
+  {
+    "text": "please get me my wheelchair",
+    "scores": {
+      "book_flight": 0.0073011,
+      "book_hotel": 0.0059,
+      "car_rental": 0.0074747,
+      "carry_on": 0.0025817,
+      "flight_status": 0.0240851,
+      "international_visa": 0.0033383,
+      "lost_luggage": 0.0091259,
+      "oos": 0.9376205,
+      "travel_alert": 0.0025728
+    }
+  },
+  {
+    "text": "what brand of earphones is the best reviewed of 2019",
+    "scores": {
+      "book_flight": 0.0190644,
+      "book_hotel": 0.0821586,
+      "car_rental": 0.0242834,
+      "carry_on": 0.0146041,
+      "flight_status": 0.0531221,
+      "international_visa": 0.0079426,
+      "lost_luggage": 0.031746,
+      "oos": 0.7372615,
+      "travel_alert": 0.0298172
+    }
+  },
+  {
+    "text": "",
+    "scores": {
+      "book_flight": 0.0131914,
+      "book_hotel": 0.0190714,
+      "car_rental": 0.0165764,
+      "carry_on": 0.0101408,
+      "flight_status": 0.0140977,
+      "international_visa": 0.0085653,
+      "lost_luggage": 0.0144155,
+      "oos": 0.8859203,
+      "travel_alert": 0.0180212
+    }
+  }
+]

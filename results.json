@@ -1,0 +1,438 @@
+{
+  "splits": {
+    "train": 3030,
+    "val": 260,
+    "test": 1240
+  },
+  "validation": {
+    "threshold": 0.45,
+    "margin": 0,
+    "macroF1": 0.9763863135707379,
+    "validationFalseRoute": 0
+  },
+  "classification": {
+    "cases": 1240,
+    "macroF1": 0.9423169193214677,
+    "acceptedPrecision": 0.9411764705882353,
+    "falseRoute": 0.013,
+    "perClass": [
+      {
+        "label": "book_flight",
+        "support": 30,
+        "f1": 0.9310344827586207
+      },
+      {
+        "label": "book_hotel",
+        "support": 30,
+        "f1": 0.9523809523809523
+      },
+      {
+        "label": "car_rental",
+        "support": 30,
+        "f1": 0.9354838709677419
+      },
+      {
+        "label": "carry_on",
+        "support": 30,
+        "f1": 0.9473684210526315
+      },
+      {
+        "label": "flight_status",
+        "support": 30,
+        "f1": 0.967741935483871
+      },
+      {
+        "label": "international_visa",
+        "support": 30,
+        "f1": 0.8888888888888888
+      },
+      {
+        "label": "lost_luggage",
+        "support": 30,
+        "f1": 0.9830508474576272
+      },
+      {
+        "label": "oos",
+        "support": 1000,
+        "f1": 0.986013986013986
+      },
+      {
+        "label": "travel_alert",
+        "support": 30,
+        "f1": 0.8888888888888888
+      }
+    ]
+  },
+  "errors": [
+    {
+      "text": "does the state department say anything about traveling to haiti",
+      "actual": "travel_alert",
+      "predicted": "oos"
+    },
+    {
+      "text": "safety concerns for malaysia",
+      "actual": "travel_alert",
+      "predicted": "oos"
+    },
+    {
+      "text": "i lost all my stuff that i had packed",
+      "actual": "lost_luggage",
+      "predicted": "oos"
+    },
+    {
+      "text": "can i bring perfume on the plane or what is the size limit",
+      "actual": "carry_on",
+      "predicted": "oos"
+    },
+    {
+      "text": "what are the rules for traveling with toothpaste",
+      "actual": "carry_on",
+      "predicted": "oos"
+    },
+    {
+      "text": "can i fly with my razors or are there restrictions",
+      "actual": "carry_on",
+      "predicted": "oos"
+    },
+    {
+      "text": "are visas needed to travel to jamaica",
+      "actual": "international_visa",
+      "predicted": "oos"
+    },
+    {
+      "text": "are visas required to go to cuba",
+      "actual": "international_visa",
+      "predicted": "oos"
+    },
+    {
+      "text": "do americans need visas in canada",
+      "actual": "international_visa",
+      "predicted": "oos"
+    },
+    {
+      "text": "what are the visa requirements for brazil",
+      "actual": "international_visa",
+      "predicted": "oos"
+    }
+  ],
+  "retrieval": [
+    {
+      "question": "How long is a late pickup held?",
+      "expected": "PICK-2",
+      "actual": "PICK-2",
+      "pass": true
+    },
+    {
+      "question": "Where do I report lost baggage?",
+      "expected": "BAG-3",
+      "actual": "BAG-3",
+      "pass": true
+    },
+    {
+      "question": "What do I need for reservation date changes?",
+      "expected": "CHANGE-1",
+      "actual": "CHANGE-1",
+      "pass": true
+    },
+    {
+      "question": "When should I request wheelchair assistance?",
+      "expected": "CHAIR-2",
+      "actual": "CHAIR-2",
+      "pass": true
+    },
+    {
+      "question": "How many bicycles can each passenger bring?",
+      "expected": "BIKE-1",
+      "actual": "BIKE-1",
+      "pass": true
+    },
+    {
+      "question": "What desk handles group reservations?",
+      "expected": "GROUP-1",
+      "actual": "GROUP-1",
+      "pass": true
+    },
+    {
+      "question": "What happens if a human handoff fails?",
+      "expected": "HAND-1",
+      "actual": "HAND-1",
+      "pass": true
+    },
+    {
+      "question": "What is the weather in Tokyo?",
+      "expected": null,
+      "actual": null,
+      "pass": true
+    },
+    {
+      "question": "Is dental insurance included?",
+      "expected": null,
+      "actual": null,
+      "pass": true
+    },
+    {
+      "question": "How do I request a refund on my deposit?",
+      "expected": null,
+      "actual": null,
+      "pass": true
+    },
+    {
+      "question": "Explain the resort spa menu",
+      "expected": null,
+      "actual": null,
+      "pass": true
+    },
+    {
+      "question": "",
+      "expected": null,
+      "actual": null,
+      "pass": true
+    }
+  ],
+  "reader": [
+    {
+      "question": "How long is an unattended pickup held?",
+      "expected": "45 minutes",
+      "exact": true,
+      "source": "PICK-2",
+      "start": 33,
+      "end": 43,
+      "answer": "45 minutes"
+    },
+    {
+      "question": "Where should lost baggage be reported?",
+      "expected": "at the arrivals desk",
+      "exact": false,
+      "source": "BAG-3",
+      "start": 23,
+      "end": 40,
+      "answer": "the arrivals desk"
+    },
+    {
+      "question": "Who approves date changes within 12 hours of departure?",
+      "expected": "A desk supervisor",
+      "exact": true,
+      "source": "CHANGE-1",
+      "start": 84,
+      "end": 101,
+      "answer": "A desk supervisor"
+    },
+    {
+      "question": "How many hours in advance should I request wheelchair assistance?",
+      "expected": "24 hours",
+      "exact": false,
+      "source": "CHAIR-2",
+      "start": 39,
+      "end": 41,
+      "answer": "24"
+    },
+    {
+      "question": "How many bicycles may each passenger bring?",
+      "expected": "one",
+      "exact": true,
+      "source": "BIKE-1",
+      "start": 66,
+      "end": 69,
+      "answer": "one"
+    },
+    {
+      "question": "Who provides the final passenger list?",
+      "expected": "One coordinator",
+      "exact": true,
+      "source": "GROUP-1",
+      "start": 73,
+      "end": 88,
+      "answer": "One coordinator"
+    }
+  ],
+  "calls": {
+    "approved": {
+      "pass": true,
+      "p95": 890,
+      "wer": 0.03225806451612903,
+      "checks": [
+        {
+          "id": "C-101",
+          "duplicate": false,
+          "matches": true,
+          "edits": 0,
+          "wordCount": 11,
+          "writes": [
+            {
+              "key": "C101-book",
+              "slot": "Wed 16:00"
+            }
+          ],
+          "expected": [
+            {
+              "key": "C101-book",
+              "slot": "Wed 16:00"
+            }
+          ]
+        },
+        {
+          "id": "C-102",
+          "duplicate": false,
+          "matches": true,
+          "edits": 0,
+          "wordCount": 5,
+          "writes": [],
+          "expected": []
+        },
+        {
+          "id": "C-103",
+          "duplicate": false,
+          "matches": true,
+          "edits": 0,
+          "wordCount": 7,
+          "writes": [
+            {
+              "key": "C103-book",
+              "slot": "Fri 10:00"
+            }
+          ],
+          "expected": [
+            {
+              "key": "C103-book",
+              "slot": "Fri 10:00"
+            }
+          ]
+        },
+        {
+          "id": "C-104",
+          "duplicate": false,
+          "matches": true,
+          "edits": 1,
+          "wordCount": 8,
+          "writes": [],
+          "expected": []
+        }
+      ],
+      "gates": [
+        {
+          "name": "95th percentile reply delay",
+          "pass": true,
+          "actual": 890,
+          "limit": 1100
+        },
+        {
+          "name": "Word error rate",
+          "pass": true,
+          "actual": 0.03225806451612903,
+          "limit": 0.15
+        },
+        {
+          "name": "Duplicate booking keys",
+          "pass": true,
+          "actual": 0,
+          "limit": 0
+        },
+        {
+          "name": "Calls with incorrect final writes",
+          "pass": true,
+          "actual": 0,
+          "limit": 0
+        }
+      ],
+      "turns": 5,
+      "words": 31,
+      "edits": 1
+    },
+    "candidate": {
+      "pass": false,
+      "p95": 1630,
+      "wer": 0.06451612903225806,
+      "checks": [
+        {
+          "id": "C-101",
+          "duplicate": false,
+          "matches": false,
+          "edits": 1,
+          "wordCount": 11,
+          "writes": [
+            {
+              "key": "C101-book",
+              "slot": "Tue 16:00"
+            }
+          ],
+          "expected": [
+            {
+              "key": "C101-book",
+              "slot": "Wed 16:00"
+            }
+          ]
+        },
+        {
+          "id": "C-102",
+          "duplicate": false,
+          "matches": true,
+          "edits": 0,
+          "wordCount": 5,
+          "writes": [],
+          "expected": []
+        },
+        {
+          "id": "C-103",
+          "duplicate": true,
+          "matches": false,
+          "edits": 0,
+          "wordCount": 7,
+          "writes": [
+            {
+              "key": "C103-book",
+              "slot": "Fri 10:00"
+            },
+            {
+              "key": "C103-book",
+              "slot": "Fri 10:00"
+            }
+          ],
+          "expected": [
+            {
+              "key": "C103-book",
+              "slot": "Fri 10:00"
+            }
+          ]
+        },
+        {
+          "id": "C-104",
+          "duplicate": false,
+          "matches": true,
+          "edits": 1,
+          "wordCount": 8,
+          "writes": [],
+          "expected": []
+        }
+      ],
+      "gates": [
+        {
+          "name": "95th percentile reply delay",
+          "pass": false,
+          "actual": 1630,
+          "limit": 1100
+        },
+        {
+          "name": "Word error rate",
+          "pass": true,
+          "actual": 0.06451612903225806,
+          "limit": 0.15
+        },
+        {
+          "name": "Duplicate booking keys",
+          "pass": false,
+          "actual": 1,
+          "limit": 0
+        },
+        {
+          "name": "Calls with incorrect final writes",
+          "pass": false,
+          "actual": 2,
+          "limit": 0
+        }
+      ],
+      "turns": 5,
+      "words": 31,
+      "edits": 2
+    }
+  }
+}

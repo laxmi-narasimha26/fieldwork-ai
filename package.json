@@ -1,0 +1,8 @@
+{
+  "name":"fieldwork-ai-samples",
+  "private":true,
+  "version":"1.0.0",
+  "engines":{"node":">=20"},
+  "scripts":{"build":"node build.mjs","test":"node --test engine.test.mjs","check:browser":"node check-browser.mjs"},
+  "devDependencies":{"playwright-core":"1.65.2"}
+}

@@ -1,0 +1,50 @@
+[
+  [
+    "How long is a late pickup held?",
+    "PICK-2"
+  ],
+  [
+    "Where do I report lost baggage?",
+    "BAG-3"
+  ],
+  [
+    "What do I need for reservation date changes?",
+    "CHANGE-1"
+  ],
+  [
+    "When should I request wheelchair assistance?",
+    "CHAIR-2"
+  ],
+  [
+    "How many bicycles can each passenger bring?",
+    "BIKE-1"
+  ],
+  [
+    "What desk handles group reservations?",
+    "GROUP-1"
+  ],
+  [
+    "What happens if a human handoff fails?",
+    "HAND-1"
+  ],
+  [
+    "What is the weather in Tokyo?",
+    null
+  ],
+  [
+    "Is dental insurance included?",
+    null
+  ],
+  [
+    "How do I request a refund on my deposit?",
+    null
+  ],
+  [
+    "Explain the resort spa menu",
+    null
+  ],
+  [
+    "",
+    null
+  ]
+]

@@ -1,0 +1,10 @@
+[
+  {"id":"PICK-1","title":"Late pickup","revision":1,"current":false,"text":"An unattended pickup is held for 20 minutes after the reserved time."},
+  {"id":"PICK-2","title":"Late pickup","revision":2,"current":true,"text":"An unattended pickup is held for 45 minutes after the reserved time. After the pickup window closes, the desk must release the reservation."},
+  {"id":"BAG-3","title":"Lost baggage","revision":3,"current":true,"text":"Report lost baggage at the arrivals desk before leaving the terminal. Keep the baggage receipt until the service team closes the case."},
+  {"id":"CHANGE-1","title":"Reservation date changes","revision":1,"current":true,"text":"A reservation date change requires the booking reference and the passenger surname. A desk supervisor must approve date changes requested within 12 hours of departure."},
+  {"id":"CHAIR-2","title":"Wheelchair assistance","revision":2,"current":true,"text":"Request wheelchair assistance at least 24 hours before departure. The accessibility team confirms the meeting point by email."},
+  {"id":"BIKE-1","title":"Bicycle transport","revision":1,"current":true,"text":"Reserve a bicycle space before boarding. Each passenger may bring one bicycle in a marked rack."},
+  {"id":"GROUP-1","title":"Group reservations","revision":1,"current":true,"text":"Groups of eight or more passengers must use the group reservations desk. One coordinator must provide the final passenger list two days before departure."},
+  {"id":"HAND-1","title":"Human handoff","revision":1,"current":true,"text":"When a traveler requests a human handoff, transfer the conversation to the duty desk. If the transfer fails, create a callback task and read the reference back to the traveler."}
+]

@@ -1,0 +1,56 @@
+[
+  {
+    "question": "How long is an unattended pickup held?",
+    "expected": "45 minutes",
+    "exact": true,
+    "source": "PICK-2",
+    "start": 33,
+    "end": 43,
+    "answer": "45 minutes"
+  },
+  {
+    "question": "Where should lost baggage be reported?",
+    "expected": "at the arrivals desk",
+    "exact": false,
+    "source": "BAG-3",
+    "start": 23,
+    "end": 40,
+    "answer": "the arrivals desk"
+  },
+  {
+    "question": "Who approves date changes within 12 hours of departure?",
+    "expected": "A desk supervisor",
+    "exact": true,
+    "source": "CHANGE-1",
+    "start": 84,
+    "end": 101,
+    "answer": "A desk supervisor"
+  },
+  {
+    "question": "How many hours in advance should I request wheelchair assistance?",
+    "expected": "24 hours",
+    "exact": false,
+    "source": "CHAIR-2",
+    "start": 39,
+    "end": 41,
+    "answer": "24"
+  },
+  {
+    "question": "How many bicycles may each passenger bring?",
+    "expected": "one",
+    "exact": true,
+    "source": "BIKE-1",
+    "start": 66,
+    "end": 69,
+    "answer": "one"
+  },
+  {
+    "question": "Who provides the final passenger list?",
+    "expected": "One coordinator",
+    "exact": true,
+    "source": "GROUP-1",
+    "start": 73,
+    "end": 88,
+    "answer": "One coordinator"
+  }
+]

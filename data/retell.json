@@ -1,0 +1,17 @@
+{
+  "format": "retell-v1",
+  "records": [
+    {
+      "call": {
+        "call_id": "demo-call-107",
+        "transcript_object": [
+          {"role":"user","content":"Book Friday","words":[{"word":"Book","start":0.2,"end":0.6},{"word":"Friday","start":0.7,"end":1.0}]},
+          {"role":"agent","content":"Confirmed","words":[{"word":"Confirmed","start":1.72,"end":2.1}]}
+        ]
+      },
+      "referenceUserTurns":["Book Friday"],
+      "writes":[{"key":"107-appointment","slot":"Fri 10:00"},{"key":"107-appointment","slot":"Fri 10:00"}],
+      "expected":[{"key":"107-appointment","slot":"Fri 10:00"}]
+    }
+  ]
+}
