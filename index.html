@@ -219,7 +219,7 @@ function showReader(){
   function controls(){
     const box=el("reader-controls");
     if(!hosted||readerRunning){box.replaceChildren();return}
-    box.innerHTML='<p class="source">'+(enabled?'On-device answers are enabled for this visit to the reader.':'Optional on-device answers use an initial download of about 83 MB. Your question stays in this browser.')+'</p><button type="button" class="secondary" id="toggle-reader">'+(enabled?'Use evidence only':'Enable on-device answers')+'</button>';
+    box.innerHTML='<p class="source">'+(enabled?'On-device answers are enabled for this visit to the reader.':'Optional on-device answers use an initial download of about 83 MB. Your question stays in this browser.')+' <a href="./browser-reader/NOTICE.txt">Model credits and licenses</a></p><button type="button" class="secondary" id="toggle-reader">'+(enabled?'Use evidence only':'Enable on-device answers')+'</button>';
     el("toggle-reader").disabled=!enabled&&!latest?.evidence;
     el("toggle-reader").onclick=()=>{
       if(enabled){closeWorker()}else{enabled=true}

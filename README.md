@@ -8,6 +8,8 @@
 | [Intent router](https://laxmi-narasimha26.github.io/fieldwork-ai/#router) | Route a travel request or see why an unrelated question goes to review. | [Classifier and evaluation](projects/intent-router/) |
 | [Voice release checks](https://laxmi-narasimha26.github.io/fieldwork-ai/#voice) | Run a release gate against a call transcript and observed booking writes. | [Trace adapter and release gate](projects/voice-release-checks/) |
 
+The portfolio also includes an [Odoo workflow recording](https://laxmi-narasimha26.github.io/fieldwork-ai/showcase/#odoo). It shows a custom stage reminder on synthetic tasks, including a paused task and an immediate repeat run. The recording is public. The ERP instance, add-on source and customer records remain private.
+
 ## Evidence reader
 
 **Problem.** A service desk has both current and retired policies. A plausible answer from an old document can cause a booking error. The reader searches current revisions, shows the selected passage and flags weak or ambiguous matches. The optional neural reader runs a quantized DistilBERT extractive QA model on CPU and returns a span with exact character offsets.
